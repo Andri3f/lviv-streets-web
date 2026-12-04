@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+        <h2><%= street.name %></h2>
+        <p>Район: <%= street.district %></p>
+        <% if (houses.length === 0) { %>
+            <p>На цій вулиці ще немає будинків у базі.</p>
+        <% } else { %>
+        <ul class="houses">
+            <% houses.forEach(h => { %>
+            <li><b>№ <%= h.number %></b> – <%= h.title %></li>
+            <% }) %>
+        </ul>
+        <% } %>
+        <p><a href="/">← Назад до списку вулиць</a></p>
+<%- include('partials/footer') %>

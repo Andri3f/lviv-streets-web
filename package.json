@@ -1,0 +1,17 @@
+{
+  "name": "lviv-streets-web",
+  "version": "1.0.0",
+  "description": "Web-застосунок вулиці Львова",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "nedb": "^1.8.0"
+  }
+}

@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+        <h2>Список вулиць</h2>
+        <table>
+            <tr><th>№</th><th>Вулиця</th><th>Район</th><th>Будинків</th></tr>
+            <% streets.forEach((s, i) => { %>
+            <tr>
+                <td><%= i + 1 %></td>
+                <td><a href="/street/<%= s._id %>"><%= s.name %></a></td>
+                <td><%= s.district %></td>
+                <td><%= s.count %></td>
+            </tr>
+            <% }) %>
+        </table>
+<%- include('partials/footer') %>
