@@ -1,15 +1,17 @@
 const express = require('express')
 const Datastore = require('nedb')
+const path = require('path')
 
 const app = express()
-const port = 3000
+const port = process.env.PORT || 3000
 
 // база даних з лабораторної роботи 9.2
-const streets = new Datastore({ filename: 'db/streets.db', autoload: true })
-const houses = new Datastore({ filename: 'db/houses.db', autoload: true })
+const streets = new Datastore({ filename: path.join(__dirname, 'db', 'streets.db'), autoload: true })
+const houses = new Datastore({ filename: path.join(__dirname, 'db', 'houses.db'), autoload: true })
 
 app.set('view engine', 'ejs')
-app.use(express.static('public'))
+app.set('views', path.join(__dirname, 'views'))
+app.use(express.static(path.join(__dirname, 'public')))
 
 // сторінка вулиць
 app.get('/', (request, response, next) => {
